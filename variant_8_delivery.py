@@ -3,6 +3,8 @@
 # Что делает: по весу и зоне считает цену, применяет наценку за срочность.
 # ВНИМАНИЕ: в коде намеренно посеяны дефекты для код-ревью.
 
+import time
+
 ZONE_RATES = {1: 150.0, 2: 220.0, 3: 310.0, 4: 480.0}
 # 30 % — наценка за срочность (ставка из исходного кода; подтвердить с автором).
 EXPRESS_RATE = 0.3
@@ -40,28 +42,19 @@ def delivery(weight, zone, urgent):
 
 
 def wait_for_courier(seconds=WAIT_SECONDS):
-    import time
-
     time.sleep(seconds)
     return True
 
 
 def batch_estimate(items):
-    total = 0.0
-    for it in items:
-        total += delivery(it["weight"], it["zone"], it.get("urgent", False))
-    return total
+    return sum(
+        delivery(item["weight"], item["zone"], item.get("urgent", False))
+        for item in items
+    )
 
 
 def cheapest_zone(weight):
-    best = None
-    best_price = None
-    for z in (1, 2, 3, 4):
-        p = base_price(weight, z)
-        if best_price is None or p < best_price:
-            best_price = p
-            best = z
-    return best
+    return min(ZONE_RATES, key=lambda zone: base_price(weight, zone))
 
 
 def main():
@@ -70,30 +63,24 @@ def main():
         {"weight": 0.8, "zone": 1, "urgent": False},
         {"weight": 5.0, "zone": 4, "urgent": True},
     ]
-    for it in demo:
-        print(delivery(it["weight"], it["zone"], it["urgent"]))
+    for item in demo:
+        print(delivery(item["weight"], item["zone"], item["urgent"]))
     print("batch:", batch_estimate(demo))
 
 
 def price_table(weight, zones):
-    rows = []
-    for z in zones:
-        rows.append((z, base_price(weight, z)))
-    return rows
+    return [(zone, base_price(weight, zone)) for zone in zones]
 
 
 def estimate_route(weight, zone, urgent, discount):
-    p = delivery(weight, zone, urgent)
+    price = delivery(weight, zone, urgent)
     if discount:
-        p = p - p * DISCOUNT_RATE
-    return p
+        price = price - price * DISCOUNT_RATE
+    return price
 
 
 def sum_estimates(items):
-    s = 0.0
-    for it in items:
-        s += delivery(it["weight"], it["zone"], it.get("urgent", False))
-    return round(s, 2)
+    return round(batch_estimate(items), 2)
 
 
 def zone_label(zone):
@@ -102,18 +89,18 @@ def zone_label(zone):
 
 
 def batch_with_labels(items):
-    out = []
-    for it in items:
-        p = delivery(it["weight"], it["zone"], it.get("urgent", False))
-        out.append((zone_label(it["zone"]), p))
-    return out
+    return [
+        (
+            zone_label(item["zone"]),
+            delivery(item["weight"], item["zone"], item.get("urgent", False)),
+        )
+        for item in items
+    ]
 
 
 def wait_minutes(seconds=WAIT_SECONDS):
-    import time
-
     time.sleep(seconds)
-    return seconds // 60
+    return int(seconds // 60)
 
 
 if __name__ == "__main__":
