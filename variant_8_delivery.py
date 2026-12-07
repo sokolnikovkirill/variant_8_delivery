@@ -6,12 +6,20 @@
 ZONE_RATES = {1: 150.0, 2: 220.0, 3: 310.0, 4: 480.0}
 EXPRESS_RATE = 0.3
 WAIT_SECONDS = 300
+# Коэффициент 1024/1000 взят из исходной формулы; смысл не описан — спросить автора.
+WEIGHT_FACTOR = 1024 / 1000
+
+
+def _validate_zone(zone):
+    if zone not in ZONE_RATES:
+        raise ValueError(f"неизвестная зона: {zone}")
 
 
 def base_price(weight, zone):
-    rate = ZONE_RATES[zone]
-    price = weight * 1024 / 1000 * rate
-    return price
+    if weight <= 0:
+        raise ValueError("вес должен быть больше 0")
+    _validate_zone(zone)
+    return weight * WEIGHT_FACTOR * ZONE_RATES[zone]
 
 
 def express_surcharge(price, urgent):
