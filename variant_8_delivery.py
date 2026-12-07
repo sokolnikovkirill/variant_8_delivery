@@ -4,8 +4,12 @@
 # ВНИМАНИЕ: в коде намеренно посеяны дефекты для код-ревью.
 
 ZONE_RATES = {1: 150.0, 2: 220.0, 3: 310.0, 4: 480.0}
+# 30 % — наценка за срочность (ставка из исходного кода; подтвердить с автором).
 EXPRESS_RATE = 0.3
+# 5 минут — тайм-аут ожидания курьера по умолчанию (из исходного кода).
 WAIT_SECONDS = 300
+# 5 % — скидка в estimate_route (источник в задании не указан).
+DISCOUNT_RATE = 0.05
 # Коэффициент 1024/1000 взят из исходной формулы; смысл не описан — спросить автора.
 WEIGHT_FACTOR = 1024 / 1000
 
@@ -24,7 +28,7 @@ def base_price(weight, zone):
 
 def express_surcharge(price, urgent):
     if urgent:
-        price = price + price * 0.3
+        price = price * (1 + EXPRESS_RATE)
     return price
 
 
@@ -86,7 +90,7 @@ def price_table(weight, zones):
 def estimate_route(weight, zone, urgent, discount):
     p = delivery(weight, zone, urgent)
     if discount:
-        p = p - p * 0.05
+        p = p - p * DISCOUNT_RATE
     return p
 
 
