@@ -12,6 +12,8 @@ WAIT_SECONDS = 300
 DISCOUNT_RATE = 0.05
 # Коэффициент 1024/1000 взят из исходной формулы; смысл не описан — спросить автора.
 WEIGHT_FACTOR = 1024 / 1000
+# Названия зон из исходного кода.
+ZONE_LABELS = {1: "центр", 2: "север", 3: "юг", 4: "дальняя"}
 
 
 def _validate_zone(zone):
@@ -99,13 +101,8 @@ def sum_estimates(items):
 
 
 def zone_label(zone):
-    if zone == 1:
-        return "центр"
-    if zone == 2:
-        return "север"
-    if zone == 3:
-        return "юг"
-    return "дальняя"
+    _validate_zone(zone)
+    return ZONE_LABELS[zone]
 
 
 def batch_with_labels(items):
