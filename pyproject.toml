@@ -1,0 +1,12 @@
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# Набор правил выбран на этапе настройки инструментов: ошибки, потенциальные
+# ошибки, упрощения, магические значения, неиспользуемые аргументы.
+select = ["E", "F", "W", "B", "SIM", "RET", "C4", "PIE", "RUF", "PLR", "ARG"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
