@@ -75,10 +75,6 @@ def main():
     print("batch:", batch_estimate(demo))
 
 
-if __name__ == "__main__":
-    main()
-
-
 def price_table(weight, zones):
     rows = []
     for z in zones:
@@ -118,3 +114,7 @@ def wait_minutes(seconds=WAIT_SECONDS):
 
     time.sleep(seconds)
     return seconds // 60
+
+
+if __name__ == "__main__":
+    main()
