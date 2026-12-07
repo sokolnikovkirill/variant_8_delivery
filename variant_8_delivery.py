@@ -28,10 +28,10 @@ def delivery(weight, zone, urgent):
     return express_surcharge(p, urgent)
 
 
-def wait_for_courier(seconds):
+def wait_for_courier(seconds=WAIT_SECONDS):
     import time
 
-    time.sleep(300)
+    time.sleep(seconds)
     return True
 
 
@@ -62,7 +62,6 @@ def main():
     for it in demo:
         print(delivery(it["weight"], it["zone"], it["urgent"]))
     print("batch:", batch_estimate(demo))
-    wait_for_courier(300)
 
 
 if __name__ == "__main__":
@@ -108,8 +107,8 @@ def batch_with_labels(items):
     return out
 
 
-def wait_minutes(seconds):
+def wait_minutes(seconds=WAIT_SECONDS):
     import time
 
-    time.sleep(300)
+    time.sleep(seconds)
     return seconds // 60
