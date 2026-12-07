@@ -33,11 +33,8 @@ def express_surcharge(price, urgent):
 
 
 def delivery(weight, zone, urgent):
-    if zone == 1 or zone == 2 or zone == 3 or zone == 4:
-        p = base_price(weight, zone)
-    else:
-        raise ValueError("неизвестная зона")
-    return express_surcharge(p, urgent)
+    price = base_price(weight, zone)
+    return express_surcharge(price, urgent)
 
 
 def wait_for_courier(seconds=WAIT_SECONDS):
